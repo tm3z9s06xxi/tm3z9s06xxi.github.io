@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>911每日一赛_保时捷911赛道日_911车友圈赛事资讯</title>
+<meta name="description" content="911每日一赛是保时捷911车主与车迷的赛道日常赛平台，提供每日赛程、车型解析、圈速榜单、车友故事与赛事资讯，记录每一台911的每一次出发与冲线。">
+<meta name="keywords" content="911每日一赛,保时捷911,赛道日,圈速榜,911车友">
+<meta name="theme-color" content="#0f2b46">
+<link rel="canonical" href="https://www.example-911daily.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "911每日一赛",
+  "url": "https://www.example-911daily.com/",
+  "description": "保时捷911车主与车迷的每日赛道赛事平台，涵盖每日赛程、车型解析、圈速榜单与车友故事。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "911每日一赛",
+    "url": "https://www.example-911daily.com/"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#0f2b46;
+  --brand-2:#1b4b73;
+  --accent:#e23a2e;
+  --accent-soft:#ff6a4d;
+  --gold:#d8a23a;
+  --bg:#f4f6f9;
+  --surface:#ffffff;
+  --ink:#152232;
+  --muted:#5b6b7c;
+  --line:#dfe5ec;
+  --radius:14px;
+  --shadow:0 10px 28px rgba(15,43,70,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{color:var(--accent)}
+.wrap{width:min(92%,var(--maxw));margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(15,43,70,.96);
+  backdrop-filter:blur(8px);
+  color:#fff;
+  box-shadow:0 2px 16px rgba(10,25,40,.25);
+}
+.nav-inner{
+  display:flex;align-items:center;gap:18px;
+  padding:12px 0;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:1.16rem;font-weight:800;letter-spacing:.5px;color:#fff;
+  white-space:nowrap;
+}
+.logo .mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--accent),var(--gold));
+  display:grid;place-items:center;
+  font-size:.8rem;font-weight:900;color:#fff;
+  flex:none;
+}
+.logo:hover{color:#fff}
+nav.mainnav{margin-left:auto}
+nav.mainnav ul{display:flex;gap:4px;list-style:none;flex-wrap:wrap}
+nav.mainnav a{
+  color:#d9e3ee;font-size:.92rem;padding:8px 12px;border-radius:8px;
+  display:block;transition:.2s;font-weight:500;
+}
+nav.mainnav a:hover,nav.mainnav a:focus-visible{background:rgba(255,255,255,.12);color:#fff;outline:none}
+.nav-tools{display:flex;align-items:center;gap:10px}
+.searchbox{display:flex;align-items:center;background:rgba(255,255,255,.12);border-radius:999px;padding:5px 6px 5px 14px}
+.searchbox input{
+  background:transparent;border:0;color:#fff;font-size:.88rem;width:130px;outline:none;font-family:inherit;
+}
+.searchbox input::placeholder{color:#a9bccd}
+.searchbox button{
+  border:0;background:var(--accent);color:#fff;border-radius:999px;
+  padding:5px 13px;font-size:.82rem;cursor:pointer;font-family:inherit;font-weight:600;
+}
+.searchbox button:hover{background:var(--accent-soft)}
+.burger{
+  display:none;background:transparent;border:1px solid rgba(255,255,255,.35);
+  color:#fff;border-radius:9px;width:42px;height:38px;font-size:1.2rem;cursor:pointer;line-height:1;
+}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#0c2137 0%,#123a5c 52%,#1d527c 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+  opacity:.22;mix-blend-mode:luminosity;
+}
+.hero .wrap{position:relative;z-index:2;padding:78px 0 66px;display:grid;grid-template-columns:1.25fr .85fr;gap:38px;align-items:center}
+.hero h1{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.24;letter-spacing:.5px;font-weight:900}
+.hero h1 .hl{color:var(--gold)}
+.hero p.lead{margin-top:16px;color:#cbd8e6;font-size:1.02rem;max-width:34em}
+.hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero-badges span{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  padding:6px 14px;border-radius:999px;font-size:.82rem;color:#e4ecf5;
+}
+.hero-cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:12px 24px;border-radius:10px;font-weight:700;font-size:.94rem;
+  transition:.22s;border:1px solid transparent;cursor:pointer;font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(226,58,46,.35)}
+.btn-primary:hover{background:var(--accent-soft);color:#fff;transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+.hero-card{
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);
+  border-radius:var(--radius);padding:22px;backdrop-filter:blur(6px);
+}
+.hero-card h2{font-size:1rem;color:var(--gold);letter-spacing:1px;margin-bottom:12px;font-weight:800}
+.hero-card ol{list-style:none;display:grid;gap:10px}
+.hero-card li{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;color:#dce6f0;border-bottom:1px dashed rgba(255,255,255,.16);padding-bottom:9px}
+.hero-card li:last-child{border-bottom:0;padding-bottom:0}
+.hero-card li b{color:#fff;font-weight:700}
+
+/* section base */
+section{padding:64px 0}
+.sec-head{max-width:760px;margin-bottom:34px}
+.sec-tag{
+  display:inline-block;font-size:.78rem;letter-spacing:2px;font-weight:800;
+  color:var(--accent);background:rgba(226,58,46,.1);padding:4px 12px;border-radius:999px;margin-bottom:12px;
+}
+.sec-head h2{font-size:clamp(1.4rem,2.4vw,2rem);color:var(--brand);line-height:1.35;font-weight:900}
+.sec-head p{color:var(--muted);margin-top:10px;font-size:.96rem}
+.alt{background:var(--surface)}
+
+/* stats strip */
+.stats{background:var(--brand);color:#fff;padding:0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:30px 0}
+.stat{padding:0 20px;border-right:1px solid rgba(255,255,255,.14)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:1.7rem;color:var(--gold);font-weight:900;line-height:1.2}
+.stat span{font-size:.86rem;color:#c3d2e0}
+
+/* cards grid */
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:.26s;display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c8d6e4}
+.card .thumb{aspect-ratio:16/10;overflow:hidden;background:#dfe6ee}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover .thumb img{transform:scale(1.05)}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:1.06rem;color:var(--brand);line-height:1.45;font-weight:800}
+.card p{font-size:.9rem;color:var(--muted);flex:1}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem;color:#8296a8}
+.tagline{display:flex;gap:8px;flex-wrap:wrap}
+.tag{
+  font-size:.74rem;padding:3px 10px;border-radius:999px;
+  background:#eef3f8;color:var(--brand-2);font-weight:600;
+}
+
+/* filter bar */
+.filterbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  padding:7px 18px;border-radius:999px;font-size:.86rem;cursor:pointer;transition:.2s;font-family:inherit;font-weight:600;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* feature / analysis */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.feature img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%;aspect-ratio:16/11;object-fit:cover}
+.feature h3{font-size:1.35rem;color:var(--brand);margin-bottom:12px;font-weight:900}
+.feature p{color:var(--muted);margin-bottom:12px;font-size:.95rem}
+.checklist{list-style:none;display:grid;gap:10px;margin-top:6px}
+.checklist li{position:relative;padding-left:26px;font-size:.92rem;color:#3c4d5e}
+.checklist li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:900;
+}
+
+/* leaderboard */
+.lb{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.lb-row{display:grid;grid-template-columns:60px 1fr 1.2fr 100px 90px;gap:10px;padding:14px 20px;align-items:center;font-size:.9rem;border-bottom:1px solid var(--line);transition:.18s}
+.lb-row:last-child{border-bottom:0}
+.lb-row:hover{background:#f2f7fb}
+.lb-row.head{background:var(--brand);color:#fff;font-weight:700;font-size:.82rem;letter-spacing:.5px}
+.lb-rank{font-weight:900;color:var(--brand);font-size:1.05rem}
+.lb-row:nth-child(2) .lb-rank{color:var(--gold)}
+.lb-row:nth-child(3) .lb-rank{color:#8593a1}
+.lb-time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--brand-2)}
+.lb-row.head .lb-rank,.lb-row.head .lb-time{color:#fff}
+
+/* articles / news */
+.news-item{
+  display:grid;grid-template-columns:150px 1fr;gap:18px;
+  padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start;
+}
+.news-item:last-child{border-bottom:0}
+.news-item img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.news-item h3{font-size:1.02rem;margin-bottom:6px;font-weight:800;color:var(--brand)}
+.news-item h3 a{color:inherit}
+.news-item h3 a:hover{color:var(--accent)}
+.news-item p{font-size:.88rem;color:var(--muted)}
+
+/* comments */
+.comment-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.comment-box h3{color:var(--brand);font-size:1.1rem;margin-bottom:16px}
+.comment{display:flex;gap:12px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.comment:last-child{border-bottom:0}
+.avatar{
+  width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand-2),var(--accent));color:#fff;font-weight:800;font-size:.85rem;
+}
+.comment .c-body{flex:1}
+.comment .c-body strong{font-size:.9rem;color:var(--brand)}
+.comment .c-body time{font-size:.76rem;color:#98a8b8;margin-left:8px}
+.comment .c-body p{font-size:.9rem;color:#43566a;margin-top:4px}
+.link-btn{
+  background:none;border:0;color:var(--brand-2);font-size:.84rem;cursor:pointer;font-family:inherit;padding:4px 0;font-weight:600;
+}
+.link-btn:hover{color:var(--accent)}
+
+/* FAQ */
+.faq{display:grid;gap:12px;max-width:880px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 20px;transition:.2s}
+.faq details[open]{border-color:var(--brand-2);box-shadow:0 6px 18px rgba(15,43,70,.08)}
+.faq summary{
+  cursor:pointer;padding:16px 0;font-weight:700;color:var(--brand);font-size:.98rem;
+  list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--accent);font-weight:900;transition:.2s}
+.faq details[open] summary::after{content:"－"}
+.faq p{padding:0 0 18px;color:var(--muted);font-size:.92rem}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(115deg,var(--brand) 0%,#1c5680 100%);
+  color:#fff;border-radius:18px;padding:44px 40px;display:grid;grid-template-columns:1.4fr auto;gap:26px;align-items:center;
+}
+.cta-band h2{font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:900;line-height:1.35}
+.cta-band p{color:#c6d6e4;font-size:.94rem;margin-top:8px}
+
+/* footer */
+footer.site{background:#0a1e31;color:#a9bccd;padding:52px 0 24px;font-size:.9rem}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+footer.site h4{color:#fff;font-size:.95rem;margin-bottom:14px;font-weight:800;letter-spacing:.5px}
+footer.site ul{list-style:none;display:grid;gap:9px}
+footer.site a{color:#a9bccd}
+footer.site a:hover{color:var(--gold)}
+.foot-brand p{margin-top:10px;line-height:1.8;max-width:26em;font-size:.86rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.8rem;color:#7f95a8}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:var(--brand);color:#fff;padding:12px 24px;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:200;
+  box-shadow:0 10px 26px rgba(10,30,50,.35);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* back to top */
+#toTop{
+  position:fixed;right:22px;bottom:26px;width:46px;height:46px;border-radius:50%;
+  background:var(--accent);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 22px rgba(226,58,46,.4);opacity:0;pointer-events:none;transition:.3s;z-index:150;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--accent-soft)}
+
+/* interactions */
+.like-btn,.fav-btn{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;
+  border-radius:999px;padding:6px 14px;font-size:.82rem;cursor:pointer;font-family:inherit;
+  color:var(--muted);transition:.2s;font-weight:600;
+}
+.like-btn:hover,.fav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.liked{background:rgba(226,58,46,.1);border-color:var(--accent);color:var(--accent)}
+.fav-btn.faved{background:rgba(216,162,58,.14);border-color:var(--gold);color:#a97d1c}
+.card-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero .wrap{grid-template-columns:1fr;padding:58px 0 50px}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .feature{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .searchbox input{width:100px}
+}
+@media (max-width:768px){
+  .nav-tools .searchbox{display:none}
+  .burger{display:block;order:3}
+  nav.mainnav{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    background:var(--brand);padding:10px 0 16px;box-shadow:0 14px 26px rgba(10,25,40,.35);
+  }
+  nav.mainnav.open{display:block}
+  nav.mainnav ul{flex-direction:column;gap:0;padding:0 5%}
+  nav.mainnav a{padding:12px 8px;border-bottom:1px solid rgba(255,255,255,.1);border-radius:0}
+  .nav-inner{flex-wrap:wrap}
+  .g3,.g2{grid-template-columns:1fr}
+  .stats .wrap{grid-template-columns:1fr 1fr;gap:22px 0;padding:26px 0}
+  .stat{border-right:0;padding:0 16px}
+  .stat:nth-child(odd){border-right:1px solid rgba(255,255,255,.14)}
+  .lb-row{grid-template-columns:40px 1fr 80px;font-size:.84rem;padding:12px 14px}
+  .lb-row .lb-model,.lb-row.head .lb-model{display:none}
+  .news-item{grid-template-columns:1fr}
+  .news-item img{aspect-ratio:16/9}
+  .cta-band{grid-template-columns:1fr;padding:32px 24px}
+  section{padding:46px 0}
+  .foot-grid{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column;gap:8px}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top">
+      <span class="mark">911</span>
+      <span>911每日一赛</span>
+    </a>
+    <nav class="mainnav" id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#today">今日赛程</a></li>
+        <li><a href="#models">车型解析</a></li>
+        <li><a href="#board">圈速榜单</a></li>
+        <li><a href="#stories">车友故事</a></li>
+        <li><a href="#news">赛事资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <form class="searchbox" id="searchForm" role="search" aria-label="站内搜索">
+        <label for="siteSearch" class="sr-only">搜索911赛事内容</label>
+        <input id="siteSearch" type="search" placeholder="搜索车型 / 赛道">
+        <button type="submit">搜索</button>
+      </form>
+      <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainnav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <div>
+        <h1 id="heroTitle">911每日一赛：<span class="hl">让每一台北保时捷911</span>，都有属于自己的出发与冲线</h1>
+        <p class="lead">从 Carrera 到 GT3 RS，从城市街道到专业弯道，911每日一赛以每日一场的形式，记录车主的驾驶节奏、圈速变化与赛道心得。这里没有旁观者，只有随时准备发车的驾驶者。</p>
+        <div class="hero-badges">
+          <span>每日 08:00 发车</span>
+          <span>覆盖 6 大赛道</span>
+          <span>圈速实时更新</span>
+          <span>车主实名认证</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#today">查看今日赛程</a>
+          <a class="btn btn-ghost" href="#board">浏览圈速榜单</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="今日赛程速览">
+        <h2>今日赛程速览 · 12 月 3 日</h2>
+        <ol>
+          <li><span>上午场 · 天马山</span><b>09:20</b></li>
+          <li><span>午间场 · 浙赛</span><b>12:40</b></li>
+          <li><span>下午场 · 上赛</span><b>15:10</b></li>
+          <li><span>夜场 · 珠海</span><b>19:30</b></li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="平台数据概况">
+    <div class="wrap">
+      <div class="stat"><b>1,280</b><span>累计发车场次</span></div>
+      <div class="stat"><b>3,460</b><span>认证911车主</span></div>
+      <div class="stat"><b>18.7 万</b><span>年度行驶里程（公里）</span></div>
+      <div class="stat"><b>0.42 秒</b><span>平均单场圈速提升</span></div>
+    </div>
+  </section>
+
+  <!-- TODAY -->
+  <section id="today" aria-labelledby="todayTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">TODAY · 今日</span>
+        <h2 id="todayTitle">今日四场，911每日一赛的正午与黄昏</h2>
+        <p>每日一赛并非单一比拼，而是按赛道、车型与驾驶经验分层安排的日常赛事。上午练节奏，午间拼细节，下午比策略，夜场考耐心——四场连起来，才是一次完整的911驾驶日。</p>
+      </div>
+
+      <div class="filterbar" id="sessionFilter" role="group" aria-label="按赛道筛选今日赛程">
+        <button class="chip active" data-filter="all">全部场次</button>
+        <button class="chip" data-filter="timing">节奏练习</button>
+        <button class="chip" data-filter="sprint">短程冲刺</button>
+        <button class="chip" data-filter="strategy">策略赛</button>
+        <button class="chip" data-filter="night">夜场耐力</button>
+      </div>
+
+      <div class="grid g2" id="sessionGrid">
+        <article class="card" data-type="timing">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=800&q=70" alt="保时捷911在天马山赛道进行节奏练习" loading="lazy"></div>
+          <div class="body">
+            <div class="tagline"><span class="tag">节奏练习</span><span class="tag">天马山</span></div>
+            <h3>上午场｜天马山节奏练习，把刹车点找回来</h3>
+            <p>以 992 Carrera S 为主力车组，连续 6 圈保持同一点位刹车，训练对车辆重心转移的感知。第一节不做最快圈，只做最稳圈，为午后冲刺打底。</p>
+            <div class="meta"><span>09:20 发车</span><span>限 18 车</span><span>难度 ★★☆</span></div>
+            <div class="card-actions">
+              <button class="like-btn" data-like aria-pressed="false">♡ <span class="num">126</span></button>
+              <button class="fav-btn" data-fav aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="sprint">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=800&q=70" alt="911 GT3在浙江国际赛车场进行短程冲刺" loading="lazy"></div>
+          <div class="body">
+            <div class="tagline"><span class="tag">短程冲刺</span><span class="tag">浙赛</span></div>
+            <h3>午间场｜浙赛三圈冲刺，GT3 的直道不留情面</h3>
+            <p>三圈定胜负，前两圈允许试探，第三圈必须全力。GT3 的高转自然吸气在此发挥到极致，出弯补油的时机往往比入弯速度更决定名次。</p>
+            <div class="meta"><span>12:40 发车</span><span>限 12 车</span><span>难度 ★★★</span></div>
+            <div class="card-actions">
+              <button class="like-btn" data-like aria-pressed="false">♡ <span class="num">208</span></button>
+              <button class="fav-btn" data-fav aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="strategy">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=800&q=70" alt="保时捷911在上赛场进行策略赛的编队行驶" loading="lazy"></div>
+          <div class="body">
+            <div class="tagline"><span class="tag">策略赛</span><span class="tag">上赛</span></div>
+            <h3>下午场｜上赛八圈策略赛，轮胎温度就是战术</h3>
+            <p>允许一次进站窗口，车手需自行判断何时换胎。对 911 Turbo S 而言，四驱的稳定让进攻更从容，但也更容易在前期过度消耗前胎，节奏分配是唯一答案。</p>
+            <div class="meta"><span>15:10 发车</span><span>限 20 车</span><span>难度 ★★★☆</span></div>
+            <div class="card-actions">
+              <button class="like-btn" data-like aria-pressed="false">♡ <span class="num">173</span></button>
+              <button class="fav-btn" data-fav aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="night">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=800&q=70" alt="夜间赛道上的保时捷911车尾灯光" loading="lazy"></div>
+          <div class="body">
+            <div class="tagline"><span class="tag">夜场耐力</span><span class="tag">珠海</span></div>
+            <h3>夜场｜珠海灯光下的长距离，稳定比锋利更值钱</h3>
+            <p>40 分钟连续驾驶，视线受限、胎温下降，考验的是对 911 后置重心的熟悉程度。老车主常说，夜场最能看出一个人是不是真的懂自己的车。</p>
+            <div class="meta"><span>19:30 发车</span><span>限 16 车</span><span>难度 ★★★★</span></div>
+            <div class="card-actions">
+              <button class="like-btn" data-like aria-pressed="false">♡ <span class="num">241</span></button>
+              <button class="fav-btn" data-fav aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELS -->
+  <section id="models" class="alt" aria-labelledby="modelsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">MODELS · 车型解析</span>
+        <h2 id="modelsTitle">同一台 911，不同性格：四条常见的参赛路线</h2>
+        <p>每日一赛按车型特性划分难度与规则。911 家族跨度极大，理解自己那一台的性格，比盲目追求圈速更重要。</p>
+      </div>
+
+      <div class="feature">
+        <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1000&q=70" alt="保时捷911 Carrera在弯道中的车身姿态" loading="lazy">
+        <div>
+          <h3>Carrera 与 Carrera S：日常与赛道的平衡点</h3>
+          <p>Carrera 系列是 911每日一赛里出现频率最高的车型。它们不需要极端驾驶方式，刹车线性、动力输出平顺，非常适合用来打磨基础节奏。许多车主把每日一赛当作周末仪式：跑完四场，再回到城市。</p>
+          <ul class="checklist">
+            <li>适合节奏练习与短程冲刺，容错率较高</li>
+            <li>建议从胎压与刹车点两件事开始记录</li>
+            <li>连续三场后回看数据，圈速曲线往往比单圈更说明问题</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature" style="margin-top:48px">
+        <div>
+          <h3>GT3 与 GT3 RS：高转自吸的另一种语言</h3>
+          <p>GT3 家族在每日一赛中往往集中在短程冲刺。自然吸气发动机需要把转速维持在合适区间，驾驶者若沿用涡轮车型的习惯，常常在出弯时错失最佳补油点。GT3 RS 的空气动力学则在高速弯里给足信心，但也要求更精准的入弯线路。</p>
+          <ul class="checklist">
+            <li>重视转速管理，避免过早升挡</li>
+            <li>高速弯线路比刹车点更值得反复推演</li>
+            <li>夜场建议降低进攻强度，优先保证稳定性</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1000&q=70" alt="保时捷911 GT3车型在赛道上的正面视角" loading="lazy">
+      </div>
+
+      <div class="grid g3" style="margin-top:48px">
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=70" alt="保时捷911 Turbo S在直道加速" loading="lazy"></div>
+          <div class="body">
+            <h3>Turbo S：直道优势，也要学会收</h3>
+            <p>四驱与强劲扭矩让 Turbo S 在直道极具压迫感，策略赛中的进站窗口判断尤其关键。前期过度消耗前胎，是这类车组最常见的失分点。</p>
+            <div class="tagline"><span class="tag">策略赛首选</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=800&q=70" alt="保时捷911 Targa车型的侧面造型" loading="lazy"></div>
+          <div class="body">
+            <h3>Targa：优雅与速度并不冲突</h3>
+            <p>Targa 车组在每日一赛中更偏节奏练习，车顶结构与车身刚性让它在连续弯里有着独特反馈。它们通常不争夺最快圈，却常常出现在稳定度榜单前列。</p>
+            <div class="tagline"><span class="tag">节奏练习</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=70" alt="保时捷911在夜间赛道行驶" loading="lazy"></div>
+          <div class="body">
+            <h3>经典风冷 911：老车的新赛场</h3>
+            <p>风冷 911 在每日一赛中以展示与体验为主，车主要求更温和的驾驶节奏。它们的参与让赛事多了一层时间维度——同一台车，跨过数十年依然能上赛道。</p>
+            <div class="tagline"><span class="tag">经典车组</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOARD -->
+  <section id="board" aria-labelledby="boardTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">BOARD · 圈速榜单</span>
+        <h2 id="boardTitle">本周圈速榜：0.1 秒之间的坚持</h2>
+        <p>榜单按车型分组统计，取本周最佳单圈。数字之外，更值得关注的是每位车主的进步幅度。</p>
+      </div>
+
+      <div class="lb" role="table" aria-label="本周911每日一赛圈速榜">
+        <div class="lb-row head" role="row">
+          <span role="columnheader">名次</span>
+          <span role="columnheader">车主</span>
+          <span role="columnheader" class="lb-model">车型 / 赛道</span>
+          <span role="columnheader">最佳圈速</span>
+          <span role="columnheader">进步</span>
+        </div>
+        <div class="lb-row" role="row"><span class="lb-rank" role="cell">01</span><span role="cell">陈序</span><span class="lb-model" role="cell">GT3 RS · 上赛</span><span class="lb-time" role="cell">2:08.41</span><span role="cell">−0.52s</span></div>
+        <div class="lb-row" role="row"><span class="lb-rank" role="cell">02</span><span role="cell">林知远</span><span class="lb-model" role="cell">GT3 · 浙赛</span><span class="lb-time" role="cell">1:36.72</span><span role="cell">−0.38s</span></div>
+        <div class="lb-row" role="row"><span class="lb-rank" role="cell">03</span><span role="cell">周予安</span><span class="lb-model" role="cell">Turbo S · 珠海</span><span class="lb-time" role="cell">1:52.09</span><span role="cell">−0.31s</span></div>
+        <div class="lb-row" role="row"><span class="lb-rank" role="cell">04</span><span role="cell">苏见川</span><span class="lb-model" role="cell">Carrera S · 天马山</span><span class="lb-time" role="cell">1:11.86</span><span role="cell">−0.27s</span></div>
+        <div class="lb-row" role="row"><span class="lb-rank" role="cell">05</span><span role="cell">何以宁</span><span class="lb-model" role="cell">Targa 4S · 天马山</span><span class="lb-time" role="cell">1:14.33</span><span role="cell">−0.19s</span></div>
+        <div class="lb-row" role="row"><span class="lb-rank" role="cell">06</span><span role="cell">顾行舟</span><span class="lb-model" role="cell">Carrera · 浙赛</span><span class="lb-time" role="cell">1:44.58</span><span role="cell">−0.14s</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section id="stories" class="alt" aria-labelledby="storiesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">STORIES · 车友故事</span>
+        <h2 id="storiesTitle">他们为什么每天都想再跑一场</h2>
+        <p>911每日一赛的参与者来自不同城市、不同职业，但都共享同一种执念：今天要比昨天更顺一点。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1494905998402-395d579af36f?auto=format&fit=crop&w=800&q=70" alt="车主在赛道边整理护具准备上车的911" loading="lazy"></div>
+          <div class="body">
+            <div class="tagline"><span class="tag">车主故事</span><span class="tag">上海</span></div>
+            <h3>从通勤车到周末战车，一台 Carrera S 的双重生活</h3>
+            <p>陈序的 911 工作日停在写字楼地库，周末才出现在上赛。他说每日一赛给了他一个理由，把驾驶从赶路变回专注。三个月下来，他的单圈成绩稳定提升了近两秒。</p>
+            <div class="meta"><span>阅读 2.3 万</span><span>12 月 1 日</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=800&q=70" alt="女性车主驾驶保时捷911进入弯道" loading="lazy"></div>
+          <div class="body">
+            <div class="tagline"><span class="tag">车主故事</span><span class="tag">杭州</span></div>
+            <h3>她说，GT3 教会她的不是快，而是克制</h3>
+            <p>林知远最初怕高转车的敏感，后来发现真正难的是在能快的时候选择稳。她现在用每日一赛的夜场练习节奏，把每一次收油都当作一次判断。</p>
+            <div class="meta"><span>阅读 1.9 万</span><span>11 月 28 日</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=800&q=70" alt="风冷经典保时捷911停在赛道维修区" loading="lazy"></div>
+          <div class="body">
+            <div class="tagline"><span class="tag">经典车组</span><span class="tag">广州</span></div>
+            <h3>二十年前的车，今天还能跑出漂亮的圈速吗</h3>
+            <p>顾行舟带着一台风冷 993 参加每日一赛的体验组。他不在意名次，只想证明经典车也能被认真对待。赛后他说：车没变，是我变得更懂它了。</p>
+            <div class="meta"><span>阅读 1.5 万</span><span>11 月 25 日</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">NEWS · 赛事资讯</span>
+        <h2 id="newsTitle">赛道内外，911每日一赛近期观察</h2>
+        <p>赛事规则、赛道动态与车组表现，都会影响下一场怎么跑。</p>
+      </div>
+
+      <div class="grid g2">
+        <div>
+          <div class="news-item">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=400&q=70" alt="赛道维修区内的保时捷911车组" loading="lazy">
+            <div>
+              <h3><a href="#news">冬季赛程调整：夜间场次增加暖胎圈时长</a></h3>
+              <p>随着气温下降，轮胎升温窗口变长。12 月起，珠海与上赛的夜场提前两分钟进入暖胎圈，以降低冷胎阶段的风险，也让车手有更从容的节奏进入正式圈。</p>
+            </div>
+          </div>
+          <div class="news-item">
+            <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=70" alt="保时捷911车型在赛道日的停车区排列" loading="lazy">
+            <div>
+              <h3><a href="#news">新增 Carrera 专属组：不拼极限，只比稳定</a></h3>
+              <p>针对日常用车群体，每日一赛新增 Carrera 专属稳定组，按连续三圈的圈速离散度排名。组织方表示，这能让更多车主在安全的前提下体验竞技乐趣。</p>
+            </div>
+          </div>
+          <div class="news-item">
+            <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=400&q=70" alt="保时捷911 GT3在赛道上的高速动态" loading="lazy">
+            <div>
+              <h3><a href="#news">GT3 车组技术分享：出弯补油的两个常见误区</a></h3>
+              <p>多位资深车手在赛后复盘中指出，过早补油与过度延迟换挡同样会破坏出弯节奏。正确的做法是配合车身姿态逐步给油，而非一次性踩下。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="comment-box">
+          <h3>车友评论区</h3>
+          <div class="comment">
+            <div class="avatar">陈</div>
+            <div class="c-body">
+              <strong>陈序</strong><time>12 月 3 日 09:45</time>
+              <p>今天上午场刹车点找回来了，连续六圈的圈速差不到 0.3 秒，比上周稳多了。</p>
+            </div>
+          </div>
+          <div class="comment">
+            <div class="avatar">林</div>
+            <div class="c-body">
+              <strong>林知远</strong><time>12 月 3 日 12:58</time>
+              <p>浙赛午间场第三圈还是急了点，GT3 出弯补油要更细腻，下次再试。</p>
+            </div>
+          </div>
+          <div class="comment">
+            <div class="avatar">顾</div>
+            <div class="c-body">
+              <strong>顾行舟</strong><time>12 月 3 日 20:10</time>
+              <p>夜场灯光下跑风冷 993，胎温降得快，节奏控制比白天难得多，但很有意思。</p>
+            </div>
+          </div>
+          <button class="link-btn" id="moreComments" aria-expanded="false">展开更多评论 →</button>
+          <div id="extraComments" hidden>
+            <div class="comment">
+              <div class="avatar">何</div>
+              <div class="c-body">
+                <strong>何以宁</strong><time>12 月 3 日 20:36</time>
+                <p>Targa 在天马山连续弯里的反馈比想象中清晰，稳定组应该很适合这类车。</p>
+              </div>
+            </div>
+            <div class="comment">
+              <div class="avatar">周</div>
+              <div class="c-body">
+                <strong>周予安</strong><time>12 月 3 日 21:02</time>
+                <p>珠海夜场进站窗口的判断太关键了，前胎捱太狠，最后一圈明显掉速。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">FAQ · 常见问题</span>
+        <h2 id="faqTitle">关于 911每日一赛，你可能想知道的</h2>
+        <p>从参与门槛到车型适配，下面这些回答覆盖了绝大多数新车主的第一批疑问。</p>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>参加 911每日一赛需要有赛道经验吗？</summary>
+          <p>不需要。每日一赛设节奏练习组，专为首次上赛道的车主准备，全程有引导车与教练跟随，重点在于熟悉车辆与基础线路，而非追求圈速。</p>
+        </details>
+        <details>
+          <summary>普通 Carrera 能参加短程冲刺吗？</summary>
+          <p>可以。冲刺组按车型与经验分层，Carrera 与 Carrera S 有独立分组，避免与 GT3 车组直接对比。公平性靠分组实现，而非限制车型。</p>
+        </details>
+        <details>
+          <summary>每日一赛的成绩怎么记录？</summary>
+          <p>每场结束后圈速自动进入个人档案，按车型与赛道分类统计。系统同时记录连续圈速离散度，用来说明稳定性，而不仅是单圈最快值。</p>
+        </details>
+        <details>
+          <summary>夜场对车辆灯光有什么要求？</summary>
+          <p>需保证近光灯、示宽灯与刹车灯工作正常，建议提前检查轮胎与刹车片状态。夜场视线有限，车辆状态比白天更值得认真对待。</p>
+        </details>
+        <details>
+          <summary>经典风冷 911 可以参加日常赛事吗？</summary>
+          <p>可以参加经典车体验组，规则更温和，不设强制进攻圈。组织方会为老车安排单独的发车间隔，减少与高功率车组的交互。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-label="加入每日一赛">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>明天早上八点，你的 911 在等一个出发的理由</h2>
+          <p>加入 911每日一赛，记录每一次发车、每一圈进步，和三千多位车主一起，把驾驶变成一件值得认真对待的日常。</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="#today">立即报名今日赛程</a>
+          <button class="btn btn-ghost" id="shareBtn" type="button">分享本页</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h4>911每日一赛</h4>
+        <p>一个属于保时捷 911 车主与车迷的日常赛道平台。每日一赛，不是每天都要赢，而是每天都要比昨天更懂自己的车。</p>
+      </div>
+      <div>
+        <h4>赛事入口</h4>
+        <ul>
+          <li><a href="#today">今日赛程</a></li>
+          <li><a href="#board">圈速榜单</a></li>
+          <li><a href="#models">车型解析</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容栏目</h4>
+        <ul>
+          <li><a href="#stories">车友故事</a></li>
+          <li><a href="#news">赛事资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于我们</h4>
+        <ul>
+          <li><a href="#top">品牌介绍</a></li>
+          <li><a href="#faq">参与方式</a></li>
+          <li><a href="#top">联系合作</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 911每日一赛 · 保留所有权利</span>
+      <span>本页面内容用于展示 911每日一赛 品牌信息与赛事资讯</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var mainnav = document.getElementById('mainnav');
+  burger.addEventListener('click', function(){
+    var open = mainnav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  mainnav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        mainnav.classList.remove('open');
+        burger.setAttribute('aria-expanded','false');
+        burger.textContent = '☰';
+      }
+    });
+  });
+
+  /* 赛程筛选 */
+  var filterBar = document.getElementById('sessionFilter');
+  var sessionCards = document.querySelectorAll('#sessionGrid .card');
+  filterBar.addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if(!btn) return;
+    filterBar.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+    btn.classList.add('active');
+    var f = btn.getAttribute('data-filter');
+    var visible = 0;
+    sessionCards.forEach(function(card){
+      var show = (f === 'all') || (card.getAttribute('data-type') === f);
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    showToast(visible ? '已筛选出 ' + visible + ' 场赛事' : '暂无该类型赛事');
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10);
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      numEl.textContent = liked ? n + 1 : n - 1;
+      btn.firstChild.nodeValue = liked ? '♥ ' : '♡ ';
+      showToast(liked ? '已为这场赛事点赞' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('[data-fav]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var faved = btn.classList.toggle('faved');
+      btn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+      btn.textContent = faved ? '★ 已收藏' : '☆ 收藏';
+      showToast(faved ? '已加入我的赛程收藏' : '已取消收藏');
+    });
+  });
+
+  /* 评论展开 */
+  var moreBtn = document.getElementById('moreComments');
+  var extra = document.getElementById('extraComments');
+  if(moreBtn && extra){
+    moreBtn.addEventListener('click', function(){
+      var open = extra.hidden;
+      extra.hidden = !open;
+      moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      moreBtn.textContent = open ? '收起评论 ←' : '展开更多评论 →';
+    });
+  }
+
+  /* 分享 */
+  var shareBtn = document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制，可分享给车友');
+        }).catch(function(){
+          showToast('请手动复制浏览器地址栏链接');
+        });
+      }else{
+        showToast('链接已就绪：' + url);
+      }
+    });
+  }
+
+  /* 搜索过滤 */
+  var searchForm = document.getElementById('searchForm');
+  var searchInput = document.getElementById('siteSearch');
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var q = searchInput.value.trim();
+    if(!q){
+      showToast('请输入车型或赛道关键词');
+      return;
+    }
+    var matched = 0;
+    sessionCards.forEach(function(card){
+      var text = card.textContent;
+      var hit = text.indexOf(q) !== -1;
+      card.style.display = hit ? '' : 'none';
+      if(hit) matched++;
+    });
+    filterBar.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+    filterBar.querySelector('[data-filter="all"]').classList.add('active');
+    document.getElementById('today').scrollIntoView({behavior:'smooth'});
+    showToast(matched ? '找到 ' + matched + ' 场相关赛事' : '未找到相关赛事，已显示全部');
+    if(!matched){
+      sessionCards.forEach(function(card){ card.style.display = ''; });
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
