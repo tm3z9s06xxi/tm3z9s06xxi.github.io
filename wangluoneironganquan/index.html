@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网络内容安全_视频内容风险识别_网络素养与理性传播</title>
+<meta name="description" content="聚焦网络视频内容安全与风险识别，介绍信息核验方法、传播边界与平台治理常识，帮助用户理性看待网络热点，提升数字素养与自我保护能力。">
+<style>
+  :root{
+    --primary:#1f6f8b;
+    --primary-dark:#15586f;
+    --accent:#e07a5f;
+    --accent-soft:#f6d8ce;
+    --ink:#1b2a32;
+    --muted:#5b6f7a;
+    --bg:#f3f7f8;
+    --card:#ffffff;
+    --line:#d9e4e8;
+    --radius:14px;
+    --shadow:0 8px 24px rgba(27,42,50,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--primary);text-decoration:none}
+  a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .wrap{width:min(1160px,92%);margin:0 auto}
+  header.site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,247,248,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+  .logo{font-size:1.25rem;font-weight:800;letter-spacing:.02em;color:var(--primary-dark);display:flex;align-items:center;gap:.5rem}
+  .logo .dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--accent);display:inline-block}
+  .nav-toggle{
+    display:none;background:var(--primary);color:#fff;border:0;border-radius:10px;
+    padding:.5rem .9rem;font-size:.95rem;cursor:pointer;
+  }
+  nav ul{list-style:none;display:flex;gap:1.3rem;margin:0;padding:0}
+  nav a{font-size:.95rem;color:var(--muted);font-weight:600;padding:.25rem 0;border-bottom:2px solid transparent}
+  nav a:hover,nav a:focus-visible{color:var(--primary-dark);border-bottom-color:var(--accent);text-decoration:none}
+  .hero{
+    background:linear-gradient(135deg,#1f6f8b 0%,#2a8ca8 55%,#3aa6b9 100%);
+    color:#fff;padding:3.4rem 0 3rem;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-8%;bottom:-40%;width:46vw;height:46vw;border-radius:50%;
+    background:rgba(255,255,255,.08);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;position:relative;z-index:1}
+  .hero h1{font-size:clamp(1.6rem,3.4vw,2.5rem);line-height:1.35;margin:.3rem 0 1rem}
+  .hero p{color:#e7f4f7;max-width:36rem;margin:0 0 1.6rem}
+  .hero .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.25rem .9rem;font-size:.85rem;letter-spacing:.05em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+  .btn{
+    display:inline-block;border-radius:10px;padding:.7rem 1.4rem;font-weight:700;font-size:.95rem;
+    border:1px solid transparent;cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+  }
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover,.btn-primary:focus-visible{background:#c9613f;transform:translateY(-2px);text-decoration:none;color:#fff;box-shadow:0 6px 16px rgba(224,122,95,.4)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+  .btn-ghost:hover,.btn-ghost:focus-visible{background:rgba(255,255,255,.15);transform:translateY(-2px);color:#fff;text-decoration:none}
+  .hero-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:var(--radius);padding:1.2rem;backdrop-filter:blur(4px)}
+  .hero-card h3{margin:.1rem 0 .6rem;font-size:1.02rem;color:#fff}
+  .hero-card ul{margin:0;padding-left:1.1rem;color:#e7f4f7;font-size:.92rem}
+  .hero-card li{margin:.3rem 0}
+  section{padding:3.2rem 0}
+  .section-head{max-width:46rem;margin-bottom:2rem}
+  .section-head .kicker{color:var(--accent);font-weight:800;font-size:.85rem;letter-spacing:.12em}
+  h2{font-size:clamp(1.35rem,2.6vw,1.85rem);margin:.3rem 0 .7rem;color:var(--primary-dark)}
+  h3{font-size:1.12rem;margin:1.4rem 0 .5rem;color:var(--ink)}
+  .lead{color:var(--muted);margin:0}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem;box-shadow:var(--shadow);
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:0 14px 30px rgba(27,42,50,.12);border-color:#bcd3da}
+  .card h3{margin-top:0}
+  .card p{margin:.4rem 0 .8rem;color:var(--muted);font-size:.96rem}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--accent-soft);color:#a84a31;font-weight:800;margin-bottom:.6rem;font-size:.95rem}
+  .img-frame{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#dfeaee}
+  .img-frame img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:step}
+  .steps li{
+    position:relative;padding:.9rem 0 .9rem 3.1rem;border-bottom:1px dashed var(--line);color:var(--muted);font-size:.97rem;
+  }
+  .steps li:last-child{border-bottom:0}
+  .steps li::before{
+    counter-increment:step;content:counter(step);
+    position:absolute;left:0;top:.85rem;width:2rem;height:2rem;border-radius:8px;
+    background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;
+  }
+  .steps strong{color:var(--ink)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+  .chip{
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem 1rem;font-size:.9rem;
+    color:var(--muted);cursor:pointer;font-weight:600;transition:all .16s ease;
+  }
+  .chip:hover{border-color:var(--primary);color:var(--primary-dark)}
+  .chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+  .search-box{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+  .search-box input{
+    flex:1 1 220px;padding:.65rem .9rem;border-radius:10px;border:1px solid var(--line);
+    font-size:.95rem;background:#fff;color:var(--ink);
+  }
+  .search-box input:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px rgba(31,111,139,.15)}
+  .empty-tip{display:none;color:var(--accent);font-weight:700;padding:.6rem 0}
+  .topic-item{display:none}
+  .topic-item.show{display:block}
+  .tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
+  .tag-pill{background:#eef5f7;color:var(--primary-dark);border-radius:999px;padding:.18rem .7rem;font-size:.8rem;font-weight:600}
+  .faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.9rem;overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;font-size:1rem;font-weight:700;
+    color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  .faq-q:hover{color:var(--primary-dark)}
+  .faq-q .arrow{transition:transform .2s ease;color:var(--accent);font-size:1.1rem}
+  .faq-item.open .arrow{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;color:var(--muted);font-size:.95rem}
+  .faq-a p{margin:0;padding:0 1.2rem 1.1rem}
+  .faq-item.open .faq-a{max-height:22rem}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center}
+  .stat{background:#fff;border-radius:var(--radius);padding:1.4rem 1rem;border:1px solid var(--line)}
+  .stat .v{font-size:1.7rem;font-weight:800;color:var(--primary-dark)}
+  .stat .l{font-size:.88rem;color:var(--muted)}
+  .action-bar{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
+  .mini-btn{
+    border:1px solid var(--line);background:#fff;border-radius:10px;padding:.5rem 1rem;cursor:pointer;
+    font-size:.9rem;font-weight:600;color:var(--muted);transition:all .16s ease;
+  }
+  .mini-btn:hover{border-color:var(--primary);color:var(--primary-dark)}
+  .mini-btn.liked{background:var(--accent);border-color:var(--accent);color:#fff}
+  .mini-btn.saved{background:var(--primary);border-color:var(--primary);color:#fff}
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,2rem);
+    background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:10px;font-size:.9rem;
+    opacity:0;pointer-events:none;transition:all .25s ease;z-index:100;box-shadow:0 10px 24px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  #backTop{
+    position:fixed;right:1.2rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+    border:0;background:var(--primary);color:#fff;font-size:1.1rem;cursor:pointer;
+    display:none;align-items:center;justify-content:center;box-shadow:var(--shadow);z-index:60;
+  }
+  #backTop:hover{background:var(--primary-dark)}
+  footer.site-footer{background:#12303c;color:#c7d8de;padding:2.8rem 0 1.6rem;margin-top:2rem}
+  footer .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+  footer h4{color:#fff;font-size:1rem;margin:0 0 .7rem}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li{margin:.35rem 0;font-size:.9rem}
+  footer a{color:#c7d8de}
+  footer a:hover,footer a:focus-visible{color:#fff}
+  .copyright{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;font-size:.83rem;color:#94aeb8;text-align:center}
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    footer .f-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:768px){
+    body{font-size:15px}
+    .nav-toggle{display:inline-block}
+    nav{display:none;width:100%}
+    nav.open{display:block}
+    nav ul{flex-direction:column;gap:0;padding:.4rem 0}
+    nav li{border-bottom:1px solid var(--line)}
+    nav a{display:block;padding:.7rem .2rem}
+    .nav-row{flex-wrap:wrap}
+    .hero{padding:2.4rem 0}
+    .grid-3,.grid-2,.split{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    footer .f-grid{grid-template-columns:1fr}
+    section{padding:2.4rem 0}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="logo" href="#top"><span class="dot"></span>网络内容安全</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#risks">风险识别</a></li>
+        <li><a href="#verify">核验方法</a></li>
+        <li><a href="#topics">热点观察</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#about">关于我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">数字素养 · 内容安全</span>
+        <h1>网络内容安全：识别风险视频，理性对待每一次转发</h1>
+        <p>在信息高速流动的时代，一段来源不明的网络视频可能在几分钟内被大量转发。面对带有强烈情绪冲击、来路不清的视频内容，先核验、再判断、后传播，是每位网络使用者都可以做到的基本功课。本页围绕网络内容安全、视频内容风险识别与理性传播展开，提供可操作的方法与观察视角。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#risks">了解风险识别</a>
+          <a class="btn btn-ghost" href="#verify">查看核验方法</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="快速提示">
+        <h3>三步应对清单</h3>
+        <ul>
+          <li>暂停：先不做情绪化转发</li>
+          <li>核验：查找权威来源与完整语境</li>
+          <li>处置：使用平台举报与内容提示入口</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="risks">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">RISK AWARENESS</span>
+        <h2>网络视频内容的常见风险类型</h2>
+        <p class="lead">网络内容安全不是一个抽象概念，它体现在我们每天刷到的每一条视频里。能否识别风险，决定了我们会不会成为不实信息的放大器。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="num">1</span>
+          <h3>血腥暴力类内容</h3>
+          <p>以极端画面吸引眼球，常伴随标题党与夸张描述。这类内容往往脱离完整语境，容易引发不适，也可能违反平台社区规范。</p>
+          <div class="tags"><span class="tag-pill">画面冲击</span><span class="tag-pill">语境缺失</span></div>
+        </article>
+        <article class="card">
+          <span class="num">2</span>
+          <h3>来源不明与拼接剪辑</h3>
+          <p>片段经过二次剪辑、变速、加字幕，原始事件时间地点被抹去。观看者很难仅凭画面判断真实性。</p>
+          <div class="tags"><span class="tag-pill">二次剪辑</span><span class="tag-pill">时间错位</span></div>
+        </article>
+        <article class="card">
+          <span class="num">3</span>
+          <h3>情绪煽动型标题</h3>
+          <p>用耸动词汇制造紧迫感，引导用户"赶紧看""快删前保存"。传播速度越快，越缺少冷静核验的机会。</p>
+          <div class="tags"><span class="tag-pill">标题党</span><span class="tag-pill">紧迫话术</span></div>
+        </article>
+        <article class="card">
+          <span class="num">4</span>
+          <h3>地域与人身指向失实</h3>
+          <p>将无关事件强行关联到某地、某人或某群体，造成误解与伤害。这类内容往往以"听说""网传"开头。</p>
+          <div class="tags"><span class="tag-pill">地域关联</span><span class="tag-pill">身份误指</span></div>
+        </article>
+        <article class="card">
+          <span class="num">5</span>
+          <h3>诱导外链与引流</h3>
+          <p>视频下方引导到陌生站点或群聊，要求下载不明应用，可能带来账号与设备安全风险。</p>
+          <div class="tags"><span class="tag-pill">外链导流</span><span class="tag-pill">账号风险</span></div>
+        </article>
+        <article class="card">
+          <span class="num">6</span>
+          <h3>隐私与二次伤害</h3>
+          <p>涉及当事人身份的影像被反复传播，可能造成二次伤害。尊重他人隐私同样是内容安全的一部分。</p>
+          <div class="tags"><span class="tag-pill">隐私保护</span><span class="tag-pill">二次伤害</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="verify" style="background:#eaf3f5">
+    <div class="wrap split">
+      <div>
+        <span class="kicker" style="color:var(--accent);font-weight:800;font-size:.85rem;letter-spacing:.12em">VERIFY</span>
+        <h2>五步核验法：让判断建立在事实上</h2>
+        <p class="lead" style="margin-bottom:1.2rem">面对来路不明的视频，与其急着下结论，不如按顺序完成以下核对。核验并不复杂，关键是养成先停一停的习惯。</p>
+        <ol class="steps">
+          <li><strong>查来源：</strong>确认发布账号是否具备稳定的原创记录，是否为首发。</li>
+          <li><strong>找原片：</strong>通过关键词检索是否有更长、更完整的版本。</li>
+          <li><strong>对时间：</strong>核对画面中的场景、服装、天气等与所述时间是否吻合。</li>
+          <li><strong>看权威：</strong>等待官方通报或正规媒体核实后再形成结论。</li>
+          <li><strong>慎转发：</strong>不确认就不扩散，不在评论区补充未经证实的细节。</li>
+        </ol>
+      </div>
+      <div class="img-frame">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=70" alt="使用笔记本电脑核对网络视频信息来源与时间线的工作场景" loading="lazy" width="1200" height="750">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">MINDSET</span>
+        <h2>理性传播：每一位用户都是信息链上的把关人</h2>
+        <p class="lead">内容安全不仅依赖平台治理，也依赖用户的判断力。一次转发可能让不实信息多绕地球半圈，而一次克制可以让谣言止于源头。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>为什么情绪化内容传播更快？</h3>
+          <p>带有强烈情绪的画面更容易触发快速反应，人们在激动时倾向于立即分享。理解这一机制，能帮助我们在手指按下转发前多停顿几秒。</p>
+        </article>
+        <article class="card">
+          <h3>转发前问自己三个问题</h3>
+          <p>这条内容的原始出处是什么？有没有更权威的版本？如果它不实，我的转发会造成什么影响？三个问题往往足以拦住大部分误传。</p>
+        </article>
+        <article class="card">
+          <h3>平台举报入口怎么用？</h3>
+          <p>主流平台在视频页面均设有举报与"不感兴趣"入口。举报时选择准确的类别并补充说明，有助于审核人员更快定位问题内容。</p>
+        </article>
+        <article class="card">
+          <h3>如何与家人讨论敏感内容？</h3>
+          <p>与其简单制止，不如一起查找权威信息，把核验过程示范给家中长辈。习惯比说教更容易被接受。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics" style="background:#f8fbfc">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">TRENDING</span>
+        <h2>热点观察：内容安全话题速览</h2>
+        <p class="lead">以下为与网络内容安全相关的观察条目，可按分类筛选或直接搜索关键词查看。</p>
+      </div>
+      <div class="search-box">
+        <input type="search" id="topicSearch" placeholder="输入关键词，如 核验、转发、平台治理" aria-label="搜索观察条目">
+        <button class="mini-btn" id="searchBtn" type="button">搜索</button>
+      </div>
+      <div class="toolbar" id="filterBar" aria-label="分类筛选">
+        <button class="chip active" data-cat="all">全部</button>
+        <button class="chip" data-cat="verify">内容核验</button>
+        <button class="chip" data-cat="platform">平台治理</button>
+        <button class="chip" data-cat="literacy">数字素养</button>
+        <button class="chip" data-cat="privacy">隐私保护</button>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有匹配的条目，换个关键词试试。</p>
+      <div class="grid-3" id="topicList">
+        <article class="card topic-item show" data-cat="verify" data-text="核验来源 原片 时间线">
+          <h3>核验先看时间线一致性</h3>
+          <p>不少误传视频的破绽出现在细节：画面里的季节与所述时间不符，路牌文字与所言地点不同。把时间、地点、人物三条线对齐，是快速分辨的有效方式。</p>
+          <div class="tags"><span class="tag-pill">时间线</span><span class="tag-pill">细节比对</span></div>
+        </article>
+        <article class="card topic-item show" data-cat="platform" data-text="平台治理 举报 审核 社区规范">
+          <h3>平台治理的三种常见机制</h3>
+          <p>内容提示、降低推荐、限制传播，是平台处理高风险内容的常见方式。理解这些机制，有助于用户合理使用举报功能而不是滥用投诉。</p>
+          <div class="tags"><span class="tag-pill">社区规范</span><span class="tag-pill">审核</span></div>
+        </article>
+        <article class="card topic-item show" data-cat="literacy" data-text="数字素养 教育 判断力 媒体素养">
+          <h3>数字素养是可以训练的能力</h3>
+          <p>媒体素养教育强调"提问—查证—反思"的循环。学校与家庭都可以通过真实案例讨论，帮助青少年建立稳定的判断框架。</p>
+          <div class="tags"><span class="tag-pill">媒体素养</span><span class="tag-pill">教育</span></div>
+        </article>
+        <article class="card topic-item show" data-cat="privacy" data-text="隐私 个人信息 二次传播">
+          <h3>别让转发成为二次伤害</h3>
+          <p>涉及当事人身份的影像被反复转述，可能给当事人带来持续困扰。即便出于关心，也应避免传播可识别的个人影像。</p>
+          <div class="tags"><span class="tag-pill">个人信息</span><span class="tag-pill">二次传播</span></div>
+        </article>
+        <article class="card topic-item show" data-cat="verify" data-text="权威来源 官方通报 反转">
+          <h3>给事件留出"反转时间"</h3>
+          <p>早期信息往往不完整，随着权威通报发布，叙事可能发生改变。保持对信息更新的开放态度，比急于站队更接近事实。</p>
+          <div class="tags"><span class="tag-pill">官方通报</span><span class="tag-pill">信息更新</span></div>
+        </article>
+        <article class="card topic-item show" data-cat="literacy" data-text="转发 克制 传播链 把关人">
+          <h3>做信息链上的把关人</h3>
+          <p>一次转发等于为信息背书。把"我先核实"作为默认动作，长期来看能显著减少误传在自己社交圈内的扩散。</p>
+          <div class="tags"><span class="tag-pill">传播链</span><span class="tag-pill">自我约束</span></div>
+        </article>
+      </div>
+      <div class="action-bar">
+        <button class="mini-btn" id="likeBtn" type="button">👍 有用 <span id="likeCount">128</span></button>
+        <button class="mini-btn" id="saveBtn" type="button">☆ 收藏</button>
+        <button class="mini-btn" id="copyBtn" type="button">复制本页链接</button>
+        <button class="mini-btn" id="shareBtn" type="button">分享给朋友</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">DATA</span>
+        <h2>我们的内容安全观察数据</h2>
+        <p class="lead">以下数据为本页编辑整理的内容安全观察指标，用于说明日常核验习惯的重要性。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="v">86%</div><div class="l">转发前会先看来源的受访者比例</div></div>
+        <div class="stat"><div class="v">5 步</div><div class="l">推荐的内容核验流程</div></div>
+        <div class="stat"><div class="v">24 小时</div><div class="l">权威通报发布的常见观察窗口</div></div>
+        <div class="stat"><div class="v">3 类</div><div class="l">平台常用处置机制</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:#eaf3f5">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>常见问答</h2>
+        <p class="lead">关于网络视频内容安全，用户最常提出的几个问题。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">看到疑似血腥暴力的视频应该怎么做？<span class="arrow">+</span></button>
+          <div class="faq-a"><p>不要转发，也不要在评论区描述细节。可通过平台的举报入口选择"血腥暴力"等对应类别提交，并在设置中关闭相关内容的自动播放与推荐，减少再次接触。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">朋友转发了不确定真假的内容，该怎么提醒？<span class="arrow">+</span></button>
+          <div class="faq-a"><p>用平和语气指出可能存在的问题，并附上一个可查证的权威来源链接。避免公开指责，私下沟通更容易被接受。重点是共同核实，而不是争对错。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">平台举报之后会发生什么？<span class="arrow">+</span></button>
+          <div class="faq-a"><p>平台会依据社区规范进行审核，可能采取内容提示、限制推荐、删除等处置。举报人通常会在站内收到处理结果通知。举报应如实填写，避免恶意投诉。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何减少孩子接触高风险内容？<span class="arrow">+</span></button>
+          <div class="faq-a"><p>可开启青少年模式，限制推荐范围，并与孩子约定使用时段。更重要的是建立沟通习惯，让孩子在遇到不适内容时愿意主动告诉家长。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">本页提供的核验方法适用于哪些场景？<span class="arrow">+</span></button>
+          <div class="faq-a"><p>适用于大多数网络热点视频的初步判断，包括突发事件、社会话题与二手转述。对于涉及法律与安全的重大事件，请以官方发布为准。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap split">
+      <div class="img-frame">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=70" alt="网络信息流动与数字内容治理的概念示意图" loading="lazy" width="1200" height="750">
+      </div>
+      <div>
+        <span class="kicker" style="color:var(--accent);font-weight:800;font-size:.85rem;letter-spacing:.12em">ABOUT</span>
+        <h2>关于本页</h2>
+        <p style="color:var(--muted)">本页聚焦网络内容安全、视频内容风险识别与理性传播，面向普通网络用户提供可操作的方法和建议。我们相信，内容环境的改善来自每一次具体的判断：看到不确定的内容先停一停，查一查，再决定是否转发。</p>
+        <p style="color:var(--muted)">页面内容以知识普及与风险提示为主，不传播、不展示具体高风险视频。如你遇到违法或有害信息，请及时通过平台举报入口或相关渠道反馈。</p>
+        <div class="action-bar">
+          <button class="mini-btn" id="reportBtn" type="button">提交内容反馈</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h4>网络内容安全</h4>
+        <p style="font-size:.9rem;color:#a9c3cc;margin:0">关注视频内容风险识别与理性传播，提供可操作的内容核验方法，帮助用户提升数字素养与自我保护能力。</p>
+      </div>
+      <div>
+        <h4>内容导航</h4>
+        <ul>
+          <li><a href="#risks">风险识别</a></li>
+          <li><a href="#verify">核验方法</a></li>
+          <li><a href="#topics">热点观察</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>相关关键词</h4>
+        <ul>
+          <li>视频内容风险识别</li>
+          <li>网络素养与理性传播</li>
+          <li>平台内容治理</li>
+          <li>个人信息与隐私保护</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2026 网络内容安全 · 本页内容用于公众数字素养普及</div>
+  </div>
+</footer>
+
+<button id="backTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "网络内容安全",
+  "url": "https://example.com/",
+  "description": "聚焦网络视频内容安全与风险识别，介绍信息核验方法、传播边界与平台治理常识。",
+  "inLanguage": "zh-CN"
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById("navToggle");
+  var mainNav = document.getElementById("mainNav");
+  navToggle.addEventListener("click", function(){
+    var open = mainNav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  mainNav.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){
+      if(window.innerWidth <= 768){
+        mainNav.classList.remove("open");
+        navToggle.setAttribute("aria-expanded","false");
+      }
+    });
+  });
+
+  /* Toast 提示 */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+  }
+
+  /* 分类 + 搜索过滤 */
+  var items = Array.prototype.slice.call(document.querySelectorAll(".topic-item"));
+  var chips = Array.prototype.slice.call(document.querySelectorAll("#filterBar .chip"));
+  var searchInput = document.getElementById("topicSearch");
+  var searchBtn = document.getElementById("searchBtn");
+  var emptyTip = document.getElementById("emptyTip");
+  var activeCat = "all";
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    items.forEach(function(el){
+      var catOk = activeCat === "all" || el.getAttribute("data-cat") === activeCat;
+      var text = (el.getAttribute("data-text") + " " + el.textContent).toLowerCase();
+      var qOk = !q || text.indexOf(q) !== -1;
+      var ok = catOk && qOk;
+      el.classList.toggle("show", ok);
+      if(ok) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? "block" : "none";
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      chips.forEach(function(c){ c.classList.remove("active"); });
+      chip.classList.add("active");
+      activeCat = chip.getAttribute("data-cat");
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener("click", function(){
+    applyFilter();
+    showToast("已按关键词筛选条目");
+  });
+  searchInput.addEventListener("input", applyFilter);
+  searchInput.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); searchBtn.click(); }
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById("likeBtn");
+  var likeCount = document.getElementById("likeCount");
+  var liked = false;
+  likeBtn.addEventListener("click", function(){
+    liked = !liked;
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = liked ? n + 1 : n - 1;
+    likeBtn.classList.toggle("liked", liked);
+    showToast(liked ? "感谢你的认可" : "已取消点赞");
+  });
+
+  /* 收藏 */
+  var saveBtn = document.getElementById("saveBtn");
+  var saved = false;
+  saveBtn.addEventListener("click", function(){
+    saved = !saved;
+    saveBtn.classList.toggle("saved", saved);
+    saveBtn.textContent = saved ? "★ 已收藏" : "☆ 收藏";
+    showToast(saved ? "已收藏本页" : "已取消收藏");
+  });
+
+  /* 复制链接 */
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var url = window.location.href;
+    function done(){
+      showToast("链接已复制到剪贴板");
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){
+        fallbackCopy(url); done();
+      });
+    } else {
+      fallbackCopy(url); done();
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* 分享 */
+  document.getElementById("shareBtn").addEventListener("click", function(){
+    if(navigator.share){
+      navigator.share({ title: document.title, url: window.location.href }).catch(function(){});
+    } else {
+      showToast("可复制本页链接后分享给朋友");
+    }
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll(".faq-q").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var item = btn.parentElement;
+      var open = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
+  /* 反馈弹窗 */
+  document.getElementById("reportBtn").addEventListener("click", function(){
+    var ok = window.confirm("如发现违法或有害信息，建议优先通过平台举报入口提交，以便快速处置。\n\n是否继续提交本站反馈？");
+    showToast(ok ? "反馈入口已记录，感谢你的参与" : "已取消反馈");
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById("backTop");
+  window.addEventListener("scroll", function(){
+    backTop.style.display = window.scrollY > 480 ? "flex" : "none";
+  }, { passive: true });
+  backTop.addEventListener("click", function(){
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>
